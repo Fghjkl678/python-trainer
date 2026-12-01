@@ -1,0 +1,48 @@
+{% extends "trainer/base.html" %}
+
+{% block title %}Мой прогресс — Python Trainer{% endblock %}
+
+{% block content %}
+<h1>📊 Мой прогресс</h1>
+
+{% if from_cache %}
+  <div class="cache-indicator cache-hit">
+    📦 Статистика получена из: <b>Valkey</b> (кеш, TTL 1 минута)
+  </div>
+{% else %}
+  <div class="cache-indicator cache-miss">
+    🗄️ Статистика получена из: <b>PostgreSQL</b>
+  </div>
+{% endif %}
+
+{% if stats %}
+<div style="margin: 2rem 0;">
+    {% for topic_name, data in stats.items %}
+    <div class="topic-card">
+        <h2>{{ topic_name }}</h2>
+        <p>Всего попыток: <strong>{{ data.total }}</strong></p>
+        <p>Правильных ответов: <strong>{{ data.correct }}</strong></p>
+        <p>Выучено вопросов: <strong>{{ data.mastered }}</strong></p>
+        
+        {% if data.total > 0 %}
+        <div style="margin-top: 1rem;">
+            <div style="background: #e0e0e0; border-radius: 10px; overflow: hidden; height: 20px;">
+                <div style="background: #306998; height: 100%; width: {% widthratio data.correct data.total 100 %}%; transition: width 0.3s;"></div>
+            </div>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #666;">
+                Успешность: {% widthratio data.correct data.total 100 %}%
+            </p>
+        </div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="topic-card">
+    <h2>Пока нет данных</h2>
+    <p>Вы ещё не отвечали на вопросы. <a href="/" class="btn" style="margin-top: 1rem;">Начать тренировку</a></p>
+</div>
+{% endif %}
+
+<a href="/" class="btn">← Вернуться к темам</a>
+{% endblock %}

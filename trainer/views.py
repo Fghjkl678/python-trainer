@@ -1,7 +1,8 @@
 ﻿from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from .models import Topic, Question, Answer, UserProgress
-from .cache_utils import get_cached_topics
+from .cache_utils import get_cached_topics, get_cached_stats, invalidate_user_stats
 
 
 def _normalize_code(text):
@@ -41,6 +42,7 @@ def quiz(request, topic_id):
                     if is_correct:
                         progress.correct_attempts += 1
                     progress.save()
+                    invalidate_user_stats(user)
                 
                 if is_correct:
                     messages.success(request, f'✓ Правильно! {question.explanation}')
@@ -80,6 +82,7 @@ def quiz(request, topic_id):
                     if is_correct:
                         progress.correct_attempts += 1
                     progress.save()
+                    invalidate_user_stats(user)
                 
                 if is_correct:
                     messages.success(request, '✓ Правильно! Отличная работа!')
@@ -91,4 +94,12 @@ def quiz(request, topic_id):
     return render(request, 'trainer/quiz.html', {
         'topic': topic,
         'questions': questions,
+    })
+
+@login_required
+def progress(request):
+    stats, from_cache = get_cached_stats(request.user)
+    return render(request, 'trainer/progress.html', {
+        'stats': stats,
+        'from_cache': from_cache,
     })

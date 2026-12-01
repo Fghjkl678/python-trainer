@@ -27,7 +27,7 @@
 - [x] Task 4.3: quiz (режим экзамена)
 - [x] Task 4.3a: Обработка ответов quiz и сохранение прогресса
 - [ ] Task 4.4: question_detail (тренировка)
-- [ ] Task 4.5: progress (статистика)
+- [x] Task 4.5: progress (статистика)
 
 ## Этап 5: Valkey
 - [ ] Task 5.1: Создать cache_utils.py
