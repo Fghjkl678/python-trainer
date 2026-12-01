@@ -1,0 +1,40 @@
+{% extends "trainer/base.html" %}
+
+{% block title %}Вход — Python Trainer{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 3rem auto;">
+    <div class="topic-card">
+        <h1>🔐 Вход в систему</h1>
+        
+        {% if form.errors %}
+        <div class="cache-indicator cache-miss" style="margin-bottom: 1rem;">
+            Неправильное имя пользователя или пароль. Попробуйте ещё раз.
+        </div>
+        {% endif %}
+        
+        <form method="post" style="margin-top: 1.5rem;">
+            {% csrf_token %}
+            
+            <div style="margin-bottom: 1rem;">
+                <label for="id_username" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Имя пользователя:</label>
+                <input type="text" name="username" id="id_username" required autofocus style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="id_password" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Пароль:</label>
+                <input type="password" name="password" id="id_password" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+            </div>
+            
+            <button type="submit" class="btn" style="width: 100%;">Войти</button>
+            
+            <input type="hidden" name="next" value="{{ next }}">
+        </form>
+        
+        <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #eee; font-size: 0.9rem; color: #666;">
+            <p><strong>Тестовые аккаунты:</strong></p>
+            <p>Администратор: admin / admin123</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

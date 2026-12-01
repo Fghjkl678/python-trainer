@@ -88,3 +88,7 @@ CACHES = {
         'TIMEOUT': 300,
     }
 }
+
+LOGIN_REDIRECT_URL = '/progress/'
+LOGOUT_REDIRECT_URL = '/'
+LOGIN_URL = '/accounts/login/'
