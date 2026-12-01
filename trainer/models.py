@@ -1,4 +1,5 @@
-﻿from django.db import models
+﻿from django.contrib.auth.models import User
+from django.db import models
 
 
 class Topic(models.Model):
@@ -78,3 +79,42 @@ class Answer(models.Model):
     def __str__(self):
         status = '✓' if self.is_correct else '✗'
         return f"{status} {self.text[:50]}"
+
+
+class UserProgress(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='progress',
+        verbose_name='Пользователь'
+    )
+    question = models.ForeignKey(
+        Question,
+        on_delete=models.CASCADE,
+        related_name='user_progress',
+        verbose_name='Вопрос'
+    )
+    attempts = models.IntegerField(default=0, verbose_name='Количество попыток')
+    correct_attempts = models.IntegerField(default=0, verbose_name='Правильных ответов')
+    last_attempt = models.DateTimeField(auto_now=True, verbose_name='Последняя попытка')
+
+    class Meta:
+        ordering = ['-last_attempt']
+        verbose_name = 'Прогресс пользователя'
+        verbose_name_plural = 'Прогресс пользователей'
+        unique_together = ['user', 'question']
+
+    def __str__(self):
+        return f"{self.user.username} — {self.question} ({self.correct_attempts}/{self.attempts})"
+
+    @property
+    def success_rate(self):
+        """Процент правильных ответов."""
+        if self.attempts == 0:
+            return 0
+        return round((self.correct_attempts / self.attempts) * 100, 1)
+
+    @property
+    def is_mastered(self):
+        """Вопрос считается выученным, если 3+ правильных ответа подряд."""
+        return self.correct_attempts >= 3 and self.success_rate >= 80
