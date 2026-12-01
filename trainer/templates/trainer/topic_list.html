@@ -19,7 +19,7 @@
 <div class="topic-card">
     <h2>{{ topic.icon }} {{ topic.name }}</h2>
     <p>{{ topic.description }}</p>
-    <a class="btn" href="#">Начать тест</a>
+    <a href="/quiz/{{ topic.id }}/" class="btn">Начать тренировку →</a>
 </div>
 {% empty %}
 <p>Темы пока не загружены. Запустите команду <code>python manage.py load_demo_data</code>.</p>

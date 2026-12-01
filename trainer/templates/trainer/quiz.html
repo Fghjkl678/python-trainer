@@ -1,0 +1,58 @@
+{% extends "trainer/base.html" %}
+
+{% block title %}Тест: {{ topic.name }} — Python Trainer{% endblock %}
+
+{% block content %}
+<h1>{{ topic.icon }} {{ topic.name }}</h1>
+<p>{{ topic.description }}</p>
+
+<div style="margin: 2rem 0;">
+    <h2>Вопросы теста ({{ questions|length }})</h2>
+    
+    {% for question in questions %}
+    <div class="topic-card" style="margin-bottom: 2rem;">
+        <h3>Вопрос {{ forloop.counter }}: {{ question.text }}</h3>
+        
+        {% if question.code_snippet %}
+        <pre><code class="language-python">{{ question.code_snippet }}</code></pre>
+        {% endif %}
+        
+        <p><strong>Тип:</strong> {{ question.get_question_type_display }}</p>
+        <p><strong>Сложность:</strong> {{ question.get_difficulty_display }}</p>
+        
+        {% if question.question_type == 'mc' or question.question_type == 'error' %}
+        <form method="post">
+            {% csrf_token %}
+            {% for answer in question.answers.all %}
+            <div style="margin: 0.5rem 0;">
+                <input type="radio" name="answer_id" value="{{ answer.id }}" id="answer_{{ answer.id }}" required>
+                <label for="answer_{{ answer.id }}">
+                    {% if question.question_type == 'error' and answer.line_number %}
+                        Строка {{ answer.line_number }}: 
+                    {% endif %}
+                    {{ answer.text }}
+                </label>
+            </div>
+            {% endfor %}
+            <button type="submit" class="btn" style="margin-top: 1rem;">Ответить</button>
+        </form>
+        {% elif question.question_type == 'code' %}
+        <form method="post">
+            {% csrf_token %}
+            <textarea name="code_answer" rows="6" style="width: 100%; font-family: monospace; padding: 0.5rem;" placeholder="Напиши свой код здесь..."></textarea>
+            <button type="submit" class="btn" style="margin-top: 1rem;">Проверить</button>
+        </form>
+        {% endif %}
+        
+        <details style="margin-top: 1rem;">
+            <summary style="cursor: pointer; color: #306998;"><strong>Показать пояснение</strong></summary>
+            <div style="margin-top: 0.5rem; padding: 1rem; background: #f6f8fa; border-radius: 6px;">
+                {{ question.explanation }}
+            </div>
+        </details>
+    </div>
+    {% endfor %}
+</div>
+
+<a href="/" class="btn">← Вернуться к темам</a>
+{% endblock %}
