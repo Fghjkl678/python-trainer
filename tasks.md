@@ -25,6 +25,7 @@
 - [x] Task 4.1: base.html с highlight.js
 - [x] Task 4.2: topic_list (с индикатором кеша)
 - [x] Task 4.3: quiz (режим экзамена)
+- [x] Task 4.3a: Обработка ответов quiz и сохранение прогресса
 - [ ] Task 4.4: question_detail (тренировка)
 - [ ] Task 4.5: progress (статистика)
 

@@ -4,6 +4,17 @@
 
 {% block content %}
 <h1>{{ topic.icon }} {{ topic.name }}</h1>
+
+{% if messages %}
+<div style="margin-bottom: 1.5rem;">
+    {% for message in messages %}
+    <div class="cache-indicator {% if message.tags == 'success' %}cache-hit{% else %}cache-miss{% endif %}" style="white-space: pre-line;">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
 <p>{{ topic.description }}</p>
 
 <div style="margin: 2rem 0;">
@@ -22,6 +33,7 @@
         
         {% if question.question_type == 'mc' or question.question_type == 'error' %}
         <form method="post">
+            <input type="hidden" name="question_id" value="{{ question.id }}">
             {% csrf_token %}
             {% for answer in question.answers.all %}
             <div style="margin: 0.5rem 0;">
@@ -38,6 +50,7 @@
         </form>
         {% elif question.question_type == 'code' %}
         <form method="post">
+            <input type="hidden" name="question_id" value="{{ question.id }}">
             {% csrf_token %}
             <textarea name="code_answer" rows="6" style="width: 100%; font-family: monospace; padding: 0.5rem;" placeholder="Напиши свой код здесь..."></textarea>
             <button type="submit" class="btn" style="margin-top: 1rem;">Проверить</button>
