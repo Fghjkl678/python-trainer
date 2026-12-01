@@ -52,3 +52,29 @@ class Question(models.Model):
     def correct_answers(self):
         """Возвращает список правильных вариантов (для типа mc)."""
         return self.answers.filter(is_correct=True)
+
+
+class Answer(models.Model):
+    question = models.ForeignKey(
+        Question,
+        on_delete=models.CASCADE,
+        related_name='answers',
+        verbose_name='Вопрос'
+    )
+    text = models.TextField(verbose_name='Текст варианта ответа')
+    is_correct = models.BooleanField(default=False, verbose_name='Правильный ответ')
+    line_number = models.IntegerField(
+        null=True,
+        blank=True,
+        verbose_name='Номер строки с ошибкой',
+        help_text='Используется только для типа вопроса "error"'
+    )
+
+    class Meta:
+        ordering = ['id']
+        verbose_name = 'Вариант ответа'
+        verbose_name_plural = 'Варианты ответов'
+
+    def __str__(self):
+        status = '✓' if self.is_correct else '✗'
+        return f"{status} {self.text[:50]}"
