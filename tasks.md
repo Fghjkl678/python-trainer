@@ -5,7 +5,7 @@
 - [x] Task 1.2: Создать Dockerfile
 - [x] Task 1.3: Создать docker-compose.yml (web, db, cache)
 - [x] Task 1.4: Создать requirements.txt
-- [ ] Task 1.5: Настроить settings.py (PostgreSQL + Valkey)
+- [x] Task 1.5: Настроить settings.py (PostgreSQL + Valkey)
 
 ## Этап 2: Модели
 - [ ] Task 2.1: Модель Topic
