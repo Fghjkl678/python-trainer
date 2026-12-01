@@ -2,7 +2,7 @@
 
 ## Этап 1: Настройка
 - [x] Task 1.1: Создать структуру Django (python_trainer/ + trainer/)
-- [ ] Task 1.2: Создать Dockerfile
+- [x] Task 1.2: Создать Dockerfile
 - [ ] Task 1.3: Создать docker-compose.yml (web, db, cache)
 - [ ] Task 1.4: Создать requirements.txt
 - [ ] Task 1.5: Настроить settings.py (PostgreSQL + Valkey)
