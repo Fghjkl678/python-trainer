@@ -1,0 +1,27 @@
+{% extends 'trainer/base.html' %}
+
+{% block title %}Python Trainer — Темы{% endblock %}
+
+{% block content %}
+<h1>Темы по Python</h1>
+
+{% if from_cache %}
+<div class="cache-indicator cache-hit">
+    ⚡ Данные загружены из Valkey (кеш)
+</div>
+{% else %}
+<div class="cache-indicator cache-miss">
+    🐘 Данные загружены из PostgreSQL (база данных)
+</div>
+{% endif %}
+
+{% for topic in topics %}
+<div class="topic-card">
+    <h2>{{ topic.icon }} {{ topic.name }}</h2>
+    <p>{{ topic.description }}</p>
+    <a class="btn" href="#">Начать тест</a>
+</div>
+{% empty %}
+<p>Темы пока не загружены. Запустите команду <code>python manage.py load_demo_data</code>.</p>
+{% endfor %}
+{% endblock %}

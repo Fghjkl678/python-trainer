@@ -1,6 +1,11 @@
 ﻿from django.shortcuts import render
-from django.http import HttpResponse
+
+from trainer.cache_utils import get_cached_topics
 
 
 def topic_list(request):
-    return HttpResponse('Python Trainer')
+    topics, from_cache = get_cached_topics()
+    return render(request, 'trainer/topic_list.html', {
+        'topics': topics,
+        'from_cache': from_cache,
+    })

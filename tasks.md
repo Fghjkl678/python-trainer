@@ -23,7 +23,7 @@
 
 ## Этап 4: Views и шаблоны
 - [x] Task 4.1: base.html с highlight.js
-- [ ] Task 4.2: topic_list (с индикатором кеша)
+- [x] Task 4.2: topic_list (с индикатором кеша)
 - [ ] Task 4.3: quiz (режим экзамена)
 - [ ] Task 4.4: question_detail (тренировка)
 - [ ] Task 4.5: progress (статистика)
