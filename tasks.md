@@ -1,0 +1,39 @@
+# Задачи для агента
+
+## Этап 1: Настройка
+- [ ] Task 1.1: Создать структуру Django (python_trainer/ + trainer/)
+- [ ] Task 1.2: Создать Dockerfile
+- [ ] Task 1.3: Создать docker-compose.yml (web, db, cache)
+- [ ] Task 1.4: Создать requirements.txt
+- [ ] Task 1.5: Настроить settings.py (PostgreSQL + Valkey)
+
+## Этап 2: Модели
+- [ ] Task 2.1: Модель Topic
+- [ ] Task 2.2: Модель Question
+- [ ] Task 2.3: Модель Answer
+- [ ] Task 2.4: Модель UserProgress
+- [ ] Task 2.5: Зарегистрировать в admin.py
+- [ ] Task 2.6: Применить миграции
+
+## Этап 3: Данные
+- [ ] Task 3.1: Создать load_demo_data
+- [ ] Task 3.2: Загрузить 5 тем по Python
+- [ ] Task 3.3: Создать по 3 вопроса на тему
+
+## Этап 4: Views и шаблоны
+- [ ] Task 4.1: base.html с highlight.js
+- [ ] Task 4.2: topic_list (с индикатором кеша)
+- [ ] Task 4.3: quiz (режим экзамена)
+- [ ] Task 4.4: question_detail (тренировка)
+- [ ] Task 4.5: progress (статистика)
+
+## Этап 5: Valkey
+- [ ] Task 5.1: Создать cache_utils.py
+- [ ] Task 5.2: Интегрировать кеш в views
+- [ ] Task 5.3: Добавить индикатор "из Valkey/PostgreSQL"
+
+## Этап 6: Финал
+- [ ] Task 6.1: Тесты для моделей
+- [ ] Task 6.2: Тесты для views
+- [ ] Task 6.3: README.md
+- [ ] Task 6.4: Проверка docker compose up
