@@ -12,7 +12,7 @@
 - [x] Task 2.2: Модель Question
 - [x] Task 2.3: Модель Answer
 - [x] Task 2.4: Модель UserProgress
-- [ ] Task 2.5: Зарегистрировать в admin.py
+- [x] Task 2.5: Зарегистрировать в admin.py
 - [ ] Task 2.6: Применить миграции
 
 ## Этап 3: Данные
