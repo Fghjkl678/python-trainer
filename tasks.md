@@ -9,7 +9,7 @@
 
 ## Этап 2: Модели
 - [x] Task 2.1: Модель Topic
-- [ ] Task 2.2: Модель Question
+- [x] Task 2.2: Модель Question
 - [ ] Task 2.3: Модель Answer
 - [ ] Task 2.4: Модель UserProgress
 - [ ] Task 2.5: Зарегистрировать в admin.py
