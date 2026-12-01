@@ -8,7 +8,7 @@
 - [x] Task 1.5: Настроить settings.py (PostgreSQL + Valkey)
 
 ## Этап 2: Модели
-- [ ] Task 2.1: Модель Topic
+- [x] Task 2.1: Модель Topic
 - [ ] Task 2.2: Модель Question
 - [ ] Task 2.3: Модель Answer
 - [ ] Task 2.4: Модель UserProgress
