@@ -13,7 +13,7 @@
 - [x] Task 2.3: Модель Answer
 - [x] Task 2.4: Модель UserProgress
 - [x] Task 2.5: Зарегистрировать в admin.py
-- [ ] Task 2.6: Применить миграции
+- [x] Task 2.6: Применить миграции
 
 ## Этап 3: Данные
 - [ ] Task 3.1: Создать load_demo_data
